@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hr-register-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hospital_hr_register
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - hr_register_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hospital_hr_register"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: hr-register-server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/hospital_hr_register
+      PORT: 4000
+      WATCH_DIRS: /data/watched-files/local,/data/watched-files/drive
+      WATCH_GLOB: '**/*.{xlsx,xls,xlsm}'
+      UPLOAD_DIR: /data/uploads
+      JWT_SECRET: change-this-before-production
+      ADMIN_EMAIL: admin@hospital.local
+      ADMIN_PASSWORD: Admin@123
+      ADMIN_NAME: HR Admin
+      ALLOW_SELF_SIGNUP: "false"
+      INACTIVE_EMPLOYEE_WINDOW_MONTHS: 2
+    volumes:
+      - ./server/uploads:/data/uploads
+      - ./server/watched-files:/data/watched-files
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: hr-register-web
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
+
+volumes:
+  hr_register_db_data:

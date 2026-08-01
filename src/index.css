@@ -1,0 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% -10%, rgba(13, 122, 119, 0.2), transparent 36%),
+    radial-gradient(circle at 90% 0%, rgba(201, 154, 46, 0.18), transparent 30%),
+    linear-gradient(180deg, #f7fbff 0%, #f3f6fc 46%, #eff3fa 100%);
+  color: #1c2624;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(13, 122, 119, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 122, 119, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+  z-index: -1;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #f6e5b6;
+  color: #083039;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(196, 210, 232, 0.72);
+  box-shadow: 0 14px 30px rgba(17, 44, 79, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.fade-in-up {
+  animation: fade-in-up 440ms ease-out both;
+}
+
+.screen-enter {
+  animation: screen-enter 320ms ease-out both;
+}
+
+.section-enter {
+  animation: section-enter 260ms ease-out both;
+}
+
+.interactive-lift {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.interactive-lift:hover {
+  transform: translateY(-1px);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #payslip-print-area,
+  #payslip-print-area * {
+    visibility: visible;
+  }
+  #payslip-print-area {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
